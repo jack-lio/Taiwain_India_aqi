@@ -1,0 +1,23 @@
+services:
+  frontend:
+    build: ./frontend/Present
+    networks:
+      - app-network
+
+  backend:
+    build: ./backend
+    networks:
+      - app-network
+    volumes:
+      - ./backend:/app
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "8000:80"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
